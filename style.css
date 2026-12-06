@@ -1,0 +1,343 @@
+body {
+    margin: 0px;
+    padding: 0px;
+}
+
+#nav {
+    background-color: rgb(123, 166, 231);
+    height: 13vh;
+    color: white;
+    font-size: 20px;
+    align-items: center;
+    font-weight: 500;
+    box-sizing: border-box;
+    padding: 3px;
+}
+
+#nav h1 {
+    margin-left: 20px;
+
+}
+
+#writtingPart {
+    box-sizing: border-box;
+    display: flex;
+    width: 100vw;
+    height: 82vh;
+    /* margin-left: 5px; */
+}
+
+#form {
+    box-sizing: border-box;
+    background-color: white;
+    width: 50vw;
+    margin: 25px;
+    overflow: hidden;
+}
+
+#ques {
+    box-sizing: border-box;
+    width: 48vw;
+    background-color: rgb(215, 210, 210);
+
+}
+
+#question {
+    box-sizing: border-box;
+    height: 150px;
+    width: 30vw;
+    overflow: scroll;
+    font-size: 15px;
+    font-weight: 540;
+    resize: none;
+}
+
+#responseQues {
+    box-sizing: border-box;
+    height: 25px;
+    width: 35vw;
+    overflow: scroll;
+    font-size: 18px;
+    font-weight: 570;
+    margin-top: 10px;
+    color: rgb(52, 51, 51);
+}
+
+#subject {
+    box-sizing: border-box;
+    height: 37px;
+    width: 20vw;
+    font-size: 15px;
+    font-weight: 540;
+
+}
+
+#responseSubject {
+    box-sizing: border-box;
+    height: 33px;
+    width: 18vw;
+    font-size: 20px;
+    color: rgb(52, 51, 51);
+    font-weight: 590;
+
+}
+
+#subjDiv {
+    margin: 5px;
+    margin-top: 40px;
+}
+
+#quesInpDiv {
+    margin: 5px;
+    margin-top: 20px;
+}
+
+#submit,
+#resolveBtn {
+    margin-left: 26vw;
+    height: 30px;
+
+    background-color: rgb(105, 148, 194);
+    color: white;
+    font-size: 16px;
+    font-weight: 400;
+    border-radius: 0.2rem;
+    border: none;
+
+}
+
+#formDiv,
+#response {
+    margin: -15px;
+    margin-left: 4vw;
+}
+
+#formDiv h1 {
+    font-size: 40px;
+    color: #242424;
+}
+
+#formDiv h2 {
+    margin-top: -15px;
+    font-size: 28px;
+    color: #424242;
+}
+
+#newAndSeach {
+    box-sizing: border-box;
+    height: 100px;
+    background-color: white;
+
+}
+
+#new{
+    margin: 40px;
+    margin-left: 10px;
+    background-color: rgb(105, 148, 194);
+    color: white;
+    font-size: 16px;
+    height: 37px;
+    font-weight: 400;
+    border-radius: 0.2rem;
+    border: none;
+    /* box-shadow: 1px 1px 1px 1px; */
+}
+
+#searching {
+    margin-top: 2px;
+    height: 30px;
+    width: 22vw;
+    font-size: 20px;
+}
+
+.searchHistory {
+    box-sizing: border-box;
+    /* background-color: rgb(175, 173, 173); */
+    background-color: rgb(215, 210, 210);
+    box-shadow: 2px 2px 2px 1px rgb(181, 177, 177);
+    font-size: 15px;
+    line-height: 1rem;
+    height: 50px;
+    margin: 2px;
+    color: #424242;
+    /* padding: 1px; */
+}
+
+.divs {
+    margin: 1px;
+}
+
+.searchHistory:hover {
+    box-shadow: 2px 2px 2px 3px rgb(181, 177, 177);
+}
+
+#quesArea {
+    height: 70vh;
+}
+
+.error::placeholder {
+    color: red;
+}
+
+#questionDiv {
+    /* border: 1px solid #242424; */
+    width: 44vw;
+    height: 33vh;
+    box-sizing: border-box;
+    /* box-shadow: 1px 1px 1px 1px gray; */
+    padding: 0px;
+    margin-top: -10px;
+    border-radius: 0.2rem;
+}
+
+#questionDiv h1,
+#addResponse h1,
+#responses h1 {
+    color: rgb(89, 88, 88);
+}
+
+#response {
+    overflow: auto;
+    /* border: 1px solid black; */
+    margin-top: -13px;
+    height: 81vh;
+    width: 46vw;
+    box-sizing: border-box;
+    margin-left: 20px;
+}
+
+#InfoWeGet {
+    margin: 5px;
+    box-sizing: border-box;
+    background-color: rgb(222, 220, 220);
+    padding: 10px;
+}
+
+#resolveBtn {
+    margin-left: 39vw;
+    /* border-radius: 0.2rem;
+    border: none; */
+}
+
+#responseSubject,
+#responseQues {
+    text-decoration: none;
+    outline: none;
+    background-color: rgb(222, 220, 220);
+    border: none;
+    overflow: auto;
+    resize: none;
+}
+
+#new:hover,
+#resolveBtn:hover,
+#submit:hover ,#submitResponse:hover{
+    box-shadow: 1px 1px 1px 1px rgb(105, 148, 194);
+    text-shadow: white;
+}
+
+#theResponsesWeGet {
+    box-sizing: border-box;
+    overflow: auto;
+    height: 20vh;
+    background-color: rgb(222, 220, 220);
+    width: 44vw;
+    /* line-height: 0.3rem; */
+    /* border: 1px solid black; */
+    /* padding: 2px; */
+}
+
+#addResponse {
+    margin-top: -17px;
+    height: 10vh;
+}
+
+.styleOnCreatedResponse {
+    background-color: rgb(222, 220, 220);
+}
+
+#responseDiv {
+    margin-top: -90px;
+}
+#userName{
+    height: 25px;
+    width: 20vw;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+#UserContent{
+    height: 39px;
+    width: 20vw;
+    font-size: 18px;
+    resize: none;
+}
+#submitResponse{
+background-color: rgb(105, 148, 194);
+color: white;
+height: 40px;
+outline: none;
+border: none;
+margin-left: 24vw;
+margin-top: -30vh;
+font-size: 18px;
+border-radius: 0.2rem;
+}
+.dataOfUserEntered{
+height: 15vh;
+width: 40vw;
+background-color: rgb(222, 220, 220);
+box-sizing: border-box;
+line-height: 0.3rem; 
+border: 1px solid black;
+margin: 10px;
+color: black;
+line-height: 0;
+position: relative;
+}
+#likeDisBtn{
+display: flex;
+}
+#likeDisBtn button{
+    background-color: rgb(222, 220, 220);
+    border: none;
+}
+#incCount{
+    margin-top: 10px;
+    font-size: 19px;
+}
+.favourite,.favourites{
+
+display: inline-block;
+margin-top: -300px; 
+position: relative;
+
+line-height: 0.8rem;
+top: -40px;
+margin-left: 30vw;
+border: none;
+outline: none;
+background-color: rgb(222, 220, 220);
+}
+/* .favourites{
+    background-color: rgb(215, 210, 210);
+    margin-left: 67vw;
+} */
+.favAddColor{
+    color: red;
+    fill:red;
+
+}
+.favourites {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: black; /* agar outline mode use karna ho to */
+}
+#timeDiv{
+ display: inline-block;
+position: relative;
+margin-top: -20px;
+line-height: 0.8rem;
+top: -100px;
+margin-left: 30vw;
+}

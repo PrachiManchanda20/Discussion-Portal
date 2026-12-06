@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Descussion App</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script> -->
+</head>
+
+<body>
+    <section>
+        <div id="nav">
+            <h1>DISCUSSION PORTAL</h1>
+        </div>
+        <div id="writtingPart">
+
+            <div id="ques">
+                <div id="newAndSeach"><button id="new">New Question Form</button><input id="searching" type="text"
+                        placeholder="search questions...">
+                </div>
+                <div id="quesArea" style="display: none;"></div>
+            </div>
+            <div id="form">
+
+                <div id="response" style="display: none;">
+
+                    <div id="questionDiv">
+                        <h1>Question</h1>
+                        <div id="InfoWeGet">
+                            <input type="text" id="responseSubject">
+                            <textarea id="responseQues"></textarea>
+                        </div>
+                        <button id="resolveBtn">Resolve</button>
+                    </div>
+
+
+                    <div id="responseDiv">
+
+                        <div id="responses">
+                            <h1>Response</h1>
+                            <div id="theResponsesWeGet">
+
+                            </div>
+
+                        </div>
+
+                        <div id="addResponse">
+                            <h1>Add Response</h1>
+                            <div class="userResponseData">
+                                <input type="text" id="userName" placeholder="Enter Name"><br />
+                                <span><textarea id="UserContent" placeholder="Enter Content"></textarea></span>
+                                <button id="submitResponse">Submit</button>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div id="formDiv">
+
+                    <h1>Welcome to Discussion Portal !</h1>
+                    <h2>Enter a subject and question to get started</h2>
+
+                    <div id="subjDiv">
+                        <input id="subject" type="text" placeholder="Subject">
+                    </div>
+
+                    <div id="quesInpDiv">
+                        <textarea id="question" placeholder="Question"></textarea>
+                    </div>
+
+                    <button id="submit">Submit</button>
+
+                </div>
+            </div>
+        </div>
+    </section>
+    <script src="index.js"></script>
+</body>
+
+</html>
