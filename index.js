@@ -28,21 +28,21 @@ let isFavQues = false;
 
 let searching = document.getElementById("searching");
 let writtingPart = document.getElementById("writtingPart");
-//-------------
+
 
 
 writtingPart.addEventListener("click", (e) => {
 
-    let history = e.target.closest(".searchHistory");//
+    let history = e.target.closest(".searchHistory");
 
     let newAndSeach = e.target.closest("#newAndSeach");
     let form = e.target.closest("#formDiv");
 
 
-    if (history) {//1
+    if (history) {
         let isId = history.dataset.id;
         console.log(history);
-        // let favBtn=e.target.closest("#favQues");
+
         let favBtn = e.target.closest(".favourites");
         let task = arr.find(tasks => tasks.id == isId);
         formDiv.style.display = "none";
@@ -74,7 +74,7 @@ writtingPart.addEventListener("click", (e) => {
 
     }
 
-    else if (newAndSeach) {//2 seraching is left....
+    else if (newAndSeach) {
 
         if (e.target.closest("#new")) {
             response.style.display = "none";
@@ -91,7 +91,7 @@ writtingPart.addEventListener("click", (e) => {
 
     }
 
-    else if (response && formDiv.style.display == "none") {//4
+    else if (response && formDiv.style.display == "none") {
 
         console.log(currentTask);
         if (e.target.closest("#submitResponse")) {
@@ -107,15 +107,18 @@ writtingPart.addEventListener("click", (e) => {
             userName.value = "";
             UserContent.value = "";
         }
-        // if(e.target.closest("#favourite")){
-        //     addToFavourite(currentTask.id, currentTask.id)
-        // }
-        if (e.target.closest("#likeBtn")) {
-            increaseLikeCount(currentTask.id, currentTask.id);
+
+        const likeBtn = e.target.closest('[id^="likeBtn-"]');
+        const dislikeBtn = e.target.closest('[id^="dislikeBtn-"]');
+
+        if (likeBtn) {
+            increaseLikeCount(currentTask.id, Number(likeBtn.id.split("-")[1]));
         }
-        else if (e.target.closest("#dislikeBtn")) {
-            decreaseLikeCount(currentTask.id, currentTask.id)
+
+        else if (dislikeBtn) {
+            decreaseLikeCount(currentTask.id, Number(dislikeBtn.id.split("-")[1]));
         }
+
         else if (e.target.closest("#resolveBtn")) {
             console.log(resolveBtn);
             response.style.display = "none";
@@ -143,7 +146,7 @@ writtingPart.addEventListener("click", (e) => {
 })
 
 let arr;
-// let data;
+
 arr = getDataFromLocalStorage();
 displayDataFromLocalStorage();
 
@@ -161,21 +164,42 @@ function storeDataInLocalStorage(arr) {
 }
 
 function getDataFromLocalStorage() {
-   const data = localStorage.getItem("Data");
-    
+    const data = localStorage.getItem("Data");
+
     if (data) {
-        try{
-        console.log("present", data);
-        return JSON.parse(data);
+        try {
+            console.log("present", data);
+            return JSON.parse(data);
+        }
+        catch (error) {
+            console.log("data in local storage");
+            return [];
+        }
+
     }
-    catch(error){
-    console.log("data in local storage");
     return [];
 }
-    // console.log(data);
-    // return [];
-}
-return [];
+
+function highlight(element, text, reg) {
+    if (reg === "") {
+        element.textContent = text;
+        return;
+    }
+    const safe = reg.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const regex = new RegExp(`(${safe})`, "gi");
+
+    text.split(regex).forEach((part, index) => {
+        if (index % 2 === 1) {
+            const mark = document.createElement("mark");
+            mark.textContent = part;
+            element.appendChild(mark);
+
+        }
+        else {
+            element.append(part);
+        }
+    });
+
 }
 
 function createData(tas, showResolved = false, reg = "") {
@@ -183,7 +207,7 @@ function createData(tas, showResolved = false, reg = "") {
     if (tas.resolved === true && showResolved === false) {
         return;
     }
-    
+
     quesArea.style.display = "block";
 
     if (tas.subject != "" && tas.question != "") {
@@ -194,37 +218,29 @@ function createData(tas, showResolved = false, reg = "") {
         createQuesDiv.dataset.id = tas.id;
         let sub = tas.subject;
         let ques = tas.question;
-        if (reg !== "") {
-            const regex = new RegExp(reg, "gi");
-            sub = sub.replace(regex, `<mark>$&</mark>`);
-            ques = ques.replace(regex, `<mark>$&</mark>`);
-        }
-        let createInner=document.createElement("div");
+
+        let createInner = document.createElement("div");
         createInner.classList.add("divs");
-        createInner.dataset.id =`divs-${tas.id}`;
 
-        // createQuesDiv.innerHTML = `<div class="divs" id="divs-${tas.id}">
-        //  <p>${sub}</p>
-        //  <p>${ques}</p>
-        // <span><button class="favourites" id="favQues">
-        // <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill='none' stroke='currentColor' stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star-icon lucide-star"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
-        // </button></span>
-        // <span id="time-${tas.id}"></span>
-        //  </div>`;
+        createInner.id = `divs-${tas.id}`;
 
 
-        let p1=document.createElement("p");
-        p1.textContent=sub;
 
-        let p2=document.createElement("p");
-        p2.textContent=ques;
+        let p1 = document.createElement("p");
 
-        let favBtn=document.createElement("button");
+        highlight(p1, sub, reg);
+
+        let p2 = document.createElement("p");
+
+        highlight(p2, ques, reg);
+
+        let favBtn = document.createElement("button");
         favBtn.classList.add("favourites");
-        favBtn.dataset.id="favQues";
-        favBtn.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill='none' stroke='currentColor' stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star-icon lucide-star"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>`;
-        let time=document.createElement("span");
-        time.id=`time-${tas.id}`;
+
+        favBtn.id = "favQues";
+        favBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill='none' stroke='currentColor' stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star-icon lucide-star"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>`;
+        let time = document.createElement("span");
+        time.id = `time-${tas.id}`;
 
         createInner.appendChild(p1);
         createInner.appendChild(p2);
@@ -232,37 +248,21 @@ function createData(tas, showResolved = false, reg = "") {
         createInner.appendChild(time);
         createQuesDiv.appendChild(createInner);
 
-        // (function addTime(task) {
-        //     let timeDiv = document.getElementById("time");
-        //     // let time = tas.entryTym;
-        //     let time=new Date(task);
-        //     console.log(time);
-        //     storeDataInLocalStorage(arr);
 
-        //     function interval() {
-        //         let tym = new Date();
-        //         let difference = Math.floor(tym - time)/1000;
-        //         console.log(difference);
-        //         timeDiv.innerText=`Posted ${difference} seconds ago`;
-        //     }
-        //     interval();
-        //     setInterval(interval,1000);
-        //     console.log(time);
-        // })(tas.entryTym);
         quesArea.appendChild(createQuesDiv);
 
         (function addTime(taskTime) {
             let timeDiv = document.querySelector(`#time-${tas.id}`);
-            let time = (typeof taskTime==="number")?new Date(taskTime): new Date(Date.parse(taskTime));
+            let time = (typeof taskTime === "number") ? new Date(taskTime) : new Date(Date.parse(taskTime));
 
             function interval() {
                 let currTym = new Date();
                 let diff = Math.floor((currTym - time) / 1000);
 
-                if(isNaN(diff)){
+                if (isNaN(diff)) {
                     timeDiv.innerText = "Invalid time";
                     return;
-                
+
                 }
                 if (diff < 10) {
                     timeDiv.innerText = `few seconds ago`;
@@ -368,46 +368,29 @@ function createResponse(task, taskToBeDeleted) {
 
         dataOfUser.classList.add("dataOfUserEntered");
 
-        // <button id="likeBtn-${res.id}" onclick="increaseLikeCount(${task.id},${res.id})"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-thumbs-up-icon lucide-thumbs-up"><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/><path d="M7 10v12"/></svg></button>
-        // </span>
-    //     dataOfUser.innerHTML = `<h1>${res.name}</h1>
-    // <button class="favourite" id="favourite-${res.id}" onclick="addToFavourite(${task.id},${res.id})"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="${res.favourite ? 'red' : 'none'}" stroke="${res.favourite ? 'red' : 'currentColor'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star-icon lucide-star"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></button>
-    // <h3>${res.content}</h3>
 
-    // <div id="likeDisBtn">
-    // <span>
-    // <button id="likeBtn-${res.id}"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-thumbs-up-icon lucide-thumbs-up"><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/><path d="M7 10v12"/></svg></button>
-    // </span>
+        let name = document.createElement("h1");
+        name.textContent = res.name;
 
-    // <span id="likeCount-${res.id}">${res.likeCount}</span>
-    // <span>
+        let content = document.createElement("h3");
+        content.textContent = res.content;
 
-    // <button id="dislikeBtn-${res.id}"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-thumbs-down-icon lucide-thumbs-down"><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"/><path d="M17 14V2"/></svg></button>
-    // </span>
-
-    // <div>`
-    let name=document.createElement("h1");
-    name.textContent=res.name;
-
-    let content=document.createElement("h3");
-    content.textContent=res.content;
-
-    let btn=document.createElement("span");
-    btn.innerHTML=`<button id="likeBtn-${res.id}"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-thumbs-up-icon lucide-thumbs-up"><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/><path d="M7 10v12"/></svg></button>
+        let btn = document.createElement("span");
+        btn.innerHTML = `<button id="likeBtn-${res.id}"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-thumbs-up-icon lucide-thumbs-up"><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/><path d="M7 10v12"/></svg></button>
     </button>`;
 
-    let span=document.createElement("span");
-    span.dataset.id=`likeCount-${res.id}`;
-    span.textContent=`${res.likeCount}`;
+        let span = document.createElement("span");
+        span.dataset.id = `likeCount-${res.id}`;
+        span.textContent = `${res.likeCount}`;
 
-    let decBtn=document.createElement("span");
-    decBtn.innerHTML=`<button id="dislikeBtn-${res.id}"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-thumbs-down-icon lucide-thumbs-down"><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"/><path d="M17 14V2"/></svg></button>`;
-   
-    dataOfUser.appendChild(name); 
-     dataOfUser.appendChild(content); 
-        dataOfUser.appendChild(btn); 
-    dataOfUser.appendChild(span); 
-   dataOfUser.appendChild(decBtn); 
+        let decBtn = document.createElement("span");
+        decBtn.innerHTML = `<button id="dislikeBtn-${res.id}"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-thumbs-down-icon lucide-thumbs-down"><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"/><path d="M17 14V2"/></svg></button>`;
+
+        dataOfUser.appendChild(name);
+        dataOfUser.appendChild(content);
+        dataOfUser.appendChild(btn);
+        dataOfUser.appendChild(span);
+        dataOfUser.appendChild(decBtn);
         storeDataInLocalStorage(arr);
         dataOfUser.classList.add("dataOfUserEntered");
         theResponsesWeGet.appendChild(dataOfUser);
@@ -450,7 +433,7 @@ function addResponses(name, content, task) {
     createResponse(task, null);
 }
 
-function clearQuesFromHistoryOnResolve(id, taskToBeDeleted, task) {//*
+function clearQuesFromHistoryOnResolve(id, taskToBeDeleted, task) {
     console.log(taskToBeDeleted, id);
     task.resolved = true;
     console.log(task);
@@ -465,24 +448,13 @@ function increaseLikeCount(taskId, responseId) {
         if (task.id === taskId) {
             task.responseArray.forEach((response) => {
                 if (response.id === responseId) {
-
                     response.likeCount++;
-
-                    let likeCount = document.getElementById(`likeCount-${response.id}`);
-                    likeCount.style.display = "inline";
-                    console.log("likeCount is=", response.likeCount);
-                    if (likeCount) {
-
-                        likeCount.innerText = response.likeCount;
-
-                    }
                 }
             });
             storeDataInLocalStorage(arr);
-            createResponse(task, null);
+            createResponse(task, null);  
         }
     });
-
 }
 
 function decreaseLikeCount(taskId, responseId) {
@@ -491,20 +463,12 @@ function decreaseLikeCount(taskId, responseId) {
             task.responseArray.forEach((res) => {
                 if (res.id === responseId && res.likeCount > 0) {
                     res.likeCount--;
-
-
-                    let likeCount = document.getElementById(`likeCount-${res.id}`);
-                    if (likeCount)
-                        likeCount.innerText = res.likeCount;
                 }
-            })
-
+            });
+            storeDataInLocalStorage(arr);
+            createResponse(task, null);
         }
-        createResponse(taskId, null);
-    })
-    storeDataInLocalStorage(arr);
-
-
+    });
 }
 function addToFavourite(taskId, responseId) {
 
@@ -552,43 +516,11 @@ searching.addEventListener("input", (e) => {
 
     });
     if (result.length > 0) {
-        // quesArea.innerHTML = createData(basic);
+        
         result.forEach(task => createData(task, false, searchVal));
     }
     else {
         quesArea.innerHTML = "No search found!";
     }
-    // addMark(searchVal, result);
+
 })
-// function addMark(searchInp, result) {
-//     const reg = /searchInp/g;
-//     result = result.replace(reg, result);
-//     console.log(result);
-// }
-
-// var alert=10;
-// window.alert("hello WOrld");
-
-// const arr=[12,23,32,45];
-// const arr2=arr.map(()=>{
-
-// })
-// console.log(arr);
-// const arr3=arr.map(()=>{
-// return 10;
-// })
-// console.log(arr3);
-// for(let i=0;i<5;i++){
-//    const  id= setTimeout(()=>{
-//         console.log(i);
-//     },1000);
-//     setTimeout(()=>{
-//         console.log(id);
-//     },1000);
-// }
-// console.log(typeof(NaN)==="number");
-
-// console.log(arr);
-// let ids=document.createElement("me");
-// ids.dataset.id="try";
-// console.log(ids);
